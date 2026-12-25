@@ -6,7 +6,7 @@ When the same email later buys, the lead becomes a customer of that affiliate. T
 
 Leads are recorded only for **referred** visits. A visitor with no Afileasy code is silently ignored, so it's safe to run on every signup.
 
-WooCommerce, Shopify and Nuvemshop capture leads on store signups by themselves. Use the options below only for custom sites, or for extra forms like a newsletter.
+Shopify and Nuvemshop capture leads on store signups by themselves. Use the options below only for custom sites, or for extra forms like a newsletter.
 
 ## Option 1: declarative form (recommended)
 

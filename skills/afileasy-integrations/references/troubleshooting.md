@@ -7,7 +7,7 @@ Run these in order. Each step proves the previous one worked. Use a private brow
 1. **The integration is active.** Afileasy → Settings → Integrations → provider shows *Connected* / *Active*.
 2. **The campaign website URL is set** and matches the store's domain (Campaign → general settings).
 3. **The script loads.** On the landing page, `window.Afileasy` exists in the console, with a `version` set.
-   - Skip this on WooCommerce, Shopify and Nuvemshop, where the plugin or app loads it.
+   - Skip this on Shopify and Nuvemshop, where the plugin or app loads it.
    - No `[Afileasy]` warning in the console means the `data-afileasy` attribute is present.
 4. **The click is registered.**
    1. Open `https://<campaign site>/?ref=<affiliate code>`. The affiliate's code is in their link, in the affiliate portal or in Afileasy's affiliate list.
@@ -36,7 +36,6 @@ Run these in order. Each step proves the previous one worked. Use a private brow
 | Sale arrives but goes to the wrong affiliate | The customer already belonged to that affiliate, or used another affiliate's coupon | Expected behavior (see `concepts.md`); test with a fresh email |
 | Sale arrives with no commission | The sale is recorded but no commission rule applies to the affiliate's group, or the commission is held for approval | Check the campaign's commission rules and approval settings in Afileasy |
 | Coupon not created in the store | No coupon-capable integration was connected when it was created, or it was created before connecting | Sync coupons from Afileasy → Coupons |
-| WooCommerce orders not arriving | Connection key replaced, or scheduled actions failing | Paste the current key, then click **Test connection**; check WooCommerce → Status → Scheduled Actions |
 | Shopify: no last-click attribution | App embed off, unsaved, not in the published theme, or missing the public key | Enable **Afileasy Tracking** in App embeds with the key |
 
 If every step passes and the sale still doesn't appear, ask the user to contact Afileasy support. Have them share the provider's payment ID and the time of the test.
