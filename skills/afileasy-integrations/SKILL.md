@@ -1,6 +1,6 @@
 ---
 name: afileasy-integrations
-description: Connect a store, checkout or payment gateway to Afileasy (affiliate/referral program platform) so affiliate sales, coupons and leads are tracked and commissioned. Use this whenever the user mentions Afileasy together with installing, integrating, connecting or troubleshooting — e.g. adding the Afileasy tracking script, stamping the affiliate/referral code on a Stripe, Asaas or AbacatePay charge, connecting WooCommerce, Shopify or Nuvemshop, setting up an Afileasy webhook, capturing leads, or figuring out why a sale was not credited to an affiliate. Also use it when the user asks which platforms Afileasy supports or what they need to do in the Afileasy dashboard.
+description: Connect a store, checkout or payment gateway to Afileasy (affiliate/referral program platform) so affiliate sales, coupons and leads are tracked and commissioned. Use this whenever the user mentions Afileasy together with installing, integrating, connecting or troubleshooting — e.g. adding the Afileasy tracking script, stamping the affiliate/referral code on a Stripe, Asaas or AbacatePay charge, connecting Shopify or Nuvemshop, setting up an Afileasy webhook, capturing leads, or figuring out why a sale was not credited to an affiliate. Also use it when the user asks which platforms Afileasy supports or what they need to do in the Afileasy dashboard.
 ---
 
 # Afileasy integrations
@@ -15,7 +15,7 @@ Your job is to get the user's integration working end to end. Two people do the 
 
 - **Reply in the user's language.** Most Afileasy users are Brazilian, so default to pt-BR when they write in Portuguese. Dashboard labels exist in pt-BR, en and es. Quote the label in the user's language when you know it, otherwise use the English one from these references.
 - **Only state what these references say.** Afileasy validates field names and event lists strictly. A wrong field silently loses attribution and nothing errors, so a guessed field is worse than none. If a provider or field isn't documented here, say so. Don't improvise.
-- **Keep secrets out of code and chat.** Gateway API keys, webhook tokens and secrets, and the WooCommerce `afl_…` connection key go straight from one dashboard into the other. Never ask the user to paste them to you, and never commit them. The organization **public key** (`data-afileasy="…"`) is not a secret: it's meant to sit in page HTML.
+- **Keep secrets out of code and chat.** Gateway API keys, webhook tokens and secrets go straight from one dashboard into the other. Never ask the user to paste them to you, and never commit them. The organization **public key** (`data-afileasy="…"`) is not a secret: it's meant to sit in page HTML.
 - **Copy snippets from the dashboard.** Each integration page in Afileasy (Settings → Integrations → provider) shows the install snippet with the organization's public key already filled in, plus the webhook URL and credentials. Ask the user to copy those. If they only give you the public key, build the snippet from `references/tracking-script.md`.
 
 ## Workflow
@@ -25,7 +25,6 @@ Detect it from the repo before asking:
 - `stripe` in package.json, composer.json, requirements or Gemfile, or `buy.stripe.com` links or `<stripe-buy-button>` → **Stripe**
 - calls to `api.asaas.com` / `/v3/payments`, or an Asaas SDK → **Asaas**
 - calls to `api.abacatepay.com` / `/v2/checkouts/create` / `/v2/transparents/create` → **AbacatePay**
-- `wp-content/` with WooCommerce → **WooCommerce**
 - a Shopify theme (`layout/theme.liquid`, `sections/*.liquid`) or a `*.myshopify.com` store → **Shopify**
 - a Nuvemshop / Tiendanube store → **Nuvemshop**
 
@@ -38,11 +37,10 @@ If the repo doesn't settle it, ask one short question: where do your customers p
 | Stripe | OAuth (Stripe Connect) | ✓ | ✓ | ✓ | script + stamp the code on the Checkout Session / charge | global | `references/stripe.md` |
 | Asaas | API key + webhook (URL + token) | – | ✓ | ✓ | script + `externalReference` | Brazil | `references/asaas.md` |
 | AbacatePay | API key (v2) + webhook (URL with secret) | ✓ | ✓ | ✓ | script + `metadata.event_id` | Brazil | `references/abacatepay.md` |
-| WooCommerce | plugin + connection key | ✓ | ✓ | ✓ | none | global | `references/woocommerce.md` |
 | Shopify | OAuth + theme app embed | ✓ | ✓ | ✓ | none (paste the public key in the app embed) | global | `references/shopify.md` |
 | Nuvemshop | OAuth app install | ✓ | lead only | ✓ | none | Brazil | `references/nuvemshop.md` |
 
-- **Not supported:** Pagar.me, Zouti, Hotmart, Kiwify, Eduzz, Mercado Pago, PayPal, Paddle, Lemon Squeezy, and any other provider not in the table.
+- **Not supported:** Pagar.me, Zouti, Hotmart, Kiwify, Eduzz, Mercado Pago, PayPal, WooCommerce, Paddle, Lemon Squeezy, and any other provider not in the table.
   - Say so plainly.
   - If the user can take payment through a supported gateway instead, point that out.
   - Don't invent a "generic webhook" or "REST API" path. Afileasy has no merchant-facing API for posting sales.
@@ -80,7 +78,7 @@ Walk the user through the checks in `references/troubleshooting.md` → "Verific
   - **Known customer** (an earlier attributed purchase, or a lead with the same email): the sale stays with that customer's affiliate whatever code is on the order. Only a coupon from another affiliate moves the sale, and the customer, to the coupon's owner.
   - A broken code stamp can hide behind this, because it still "works" for known customers. Test with a **fresh customer email**.
 - **First touch in the browser.** The script keeps the first affiliate cookie it sees (30 days by default; configurable per campaign). A later `?ref=` doesn't replace it.
-- **Coupons.** Create them in Afileasy (Coupons → Codes), one per affiliate. Afileasy creates them as real discount codes in Stripe, AbacatePay, WooCommerce, Shopify and Nuvemshop. Coupons can be created only once at least one coupon-capable integration is connected.
+- **Coupons.** Create them in Afileasy (Coupons → Codes), one per affiliate. Afileasy creates them as real discount codes in Stripe, AbacatePay, Shopify and Nuvemshop. Coupons can be created only once at least one coupon-capable integration is connected.
 
 ## When things are out of scope
 

@@ -40,15 +40,15 @@
       "assertions": [
         "States that Hotmart is not supported",
         "Does not invent a webhook URL, API endpoint or generic integration for Hotmart",
-        "Lists at least four supported providers (e.g. Stripe, Asaas, AbacatePay, WooCommerce, Shopify, Nuvemshop)",
+        "Lists at least four supported providers (e.g. Stripe, Asaas, AbacatePay, Shopify, Nuvemshop)",
         "Response is in Portuguese"
       ]
     },
     {
       "id": 5,
-      "name": "woocommerce-connect",
+      "name": "woocommerce-unsupported",
       "prompt": "how do I connect my WooCommerce store to Afileasy? do I need to add any code to my theme?",
-      "expected_output": "Plugin Afileasy for WooCommerce + Generate connection key (afl_) pasted under WooCommerce → Afileasy + Test connection; no code and no manual script; coupons sync automatically.",
+      "expected_output": "Says plainly WooCommerce is not supported; suggests supported alternatives; no plugin, connection key or setup steps invented.",
       "files": []
     },
     {

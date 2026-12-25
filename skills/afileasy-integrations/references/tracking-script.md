@@ -1,6 +1,6 @@
 # Tracking script
 
-Required for Stripe, Asaas and AbacatePay. **Don't install it manually on WooCommerce, Shopify or Nuvemshop.** Their plugin or app already loads it, and a second copy causes duplicate clicks.
+Required for Stripe, Asaas and AbacatePay. **Don't install it manually on Shopify or Nuvemshop.** Their plugin or app already loads it, and a second copy causes duplicate clicks.
 
 ## Install
 
@@ -30,7 +30,7 @@ The Stripe add-on loads **after** the core script:
 | React SPA (Vite, CRA) | `index.html` `<head>` |
 | Vue / Nuxt | `index.html`, or the `app.head.script` entry in `nuxt.config` with the `data-afileasy` attribute |
 | Laravel / Blade, Rails, Django | the base layout template |
-| WordPress (no WooCommerce) | theme header, or a header-scripts plugin |
+| WordPress | theme header, or a header-scripts plugin |
 | Landing page builders | the "custom code in head" setting |
 
 The tag must keep the `data-afileasy` attribute. The script finds itself by that attribute, so don't strip it in a wrapper component.
